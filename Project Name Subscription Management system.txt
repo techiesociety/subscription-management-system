@@ -1,0 +1,96 @@
+Project Name: **Subscription Management System (SMS)**
+
+
+Tech Stack Used
+
+| Layer    | Technology                            |
+| -------- | ------------------------------------- |
+| Frontend | React.js (with Axios, Toastify)       |
+| Backend  | Node.js + Express.js                  |
+| Database | MySQL (via XAMPP)                     |
+| Tools    | VS Code, Postman (for testing), XAMPP |
+
+---
+
+Objective of the Project
+
+The goal of this project is to build a system that **manages user subscriptions** for services or plans. It allows us to:
+
+1. **Add new subscriptions** (with plan details)
+2. **View existing subscriptions**
+3. **Ensure data validation** like dates and cost
+
+---
+
+ **Project Structure**
+
+ 1. **Database (MySQL)**
+
+* **Database Name**: `sms_db`
+* **Table Name**: `subscription`
+
+**Columns include:**
+
+* `subscription_id` (Primary Key)
+* `user_email`
+* `plan_name`
+* `start_date`, `end_date`
+* `monthly_cost`
+* `status` (`Active`, `Expired`, `Cancelled`)
+* `created_at`, `updated_at` (auto timestamps)
+
+⛔ Includes **validations**:
+
+* `end_date` must be after or equal to `start_date`
+* `monthly_cost` must be positive
+* `status` limited to defined values
+
+---
+
+#### 🔹 2. **Backend (Node.js + Express)**
+
+* **File: `server.js`**
+
+  * Initializes Express server
+  * Listens on port `5000`
+
+* **File: `routes/subscriptions.js`**
+
+  * `POST /` → Add a new subscription to DB
+  * `GET /` → Get all subscriptions from DB
+
+* **File: `db.js`**
+
+  * Connects to MySQL using `mysql2` package
+  * Credentials like host, user, password
+
+---
+
+#### 🔹 3. **Frontend (React.js)**
+
+* **Folder: `frontend/src/components/SubscriptionTable.jsx`**
+
+  * (You can mention that you’ve started building it)
+  * Planned to:
+
+    * Fetch all data using `axios.get`
+    * Display in a table
+    * Use `react-toastify` for pop-up messages (e.g., “Added Successfully”)
+
+---
+
+### 💡 Example Use Case
+
+> A company wants to track users subscribed to their monthly plans (like Netflix).
+> This system helps them record each user’s plan, start/end date, cost, and status — all in one place.
+
+---
+
+### 📈 Future Improvements (Optional for bonus points):
+
+* Add update/delete functionality
+* Add login and authentication
+* Deploy to the internet
+* Export data as CSV
+
+
